@@ -5,5 +5,7 @@ import ExecutionEnvironment from "@docusaurus/ExecutionEnvironment";
 import { startAnalytics } from "./config.mjs";
 
 if (ExecutionEnvironment.canUseDOM) {
-  startAnalytics(window.location.hostname);
+  // Analytics is best-effort: if posthog-js fails to load (a flaky network, a
+  // stale chunk after a redeploy, a blocker), drop the error quietly.
+  startAnalytics(window.location.hostname).catch(() => {});
 }

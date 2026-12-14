@@ -84,7 +84,7 @@ test("keeps session replay, surveys and heatmaps off", () => {
 test("Docusaurus loads the starter on every page, and it starts PostHog only in the browser", () => {
   assert.match(read("docusaurus.config.ts"), /clientModules:\s*\["\.\/src\/analytics\/client\.js"\]/);
   const client = read("src/analytics/client.js");
-  assert.match(client, /if \(ExecutionEnvironment\.canUseDOM\) \{\s*startAnalytics\(window\.location\.hostname\);\s*\}/);
+  assert.match(client, /if \(ExecutionEnvironment\.canUseDOM\) \{[^}]*startAnalytics\(window\.location\.hostname\)\.catch\(\(\) => \{\}\);\s*\}/);
 });
 
 test("is never told who a visitor is", () => {
