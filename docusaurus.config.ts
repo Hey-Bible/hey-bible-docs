@@ -22,6 +22,9 @@ const config: Config = {
 
   onBrokenLinks: "throw",
 
+  // PostHog web analytics, on docs.heybible.app only (src/analytics/config.mjs)
+  clientModules: ["./src/analytics/client.js"],
+
   markdown: {
     hooks: {
       onBrokenMarkdownLinks: "warn",
