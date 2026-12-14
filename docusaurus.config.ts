@@ -65,6 +65,10 @@ const config: Config = {
             url: "https://raw.githubusercontent.com/Hey-Bible/hey-bible-client/main/openapi.yaml",
           },
           hideModels: true,
+          // No "Test Request" button: the API doesn't allow browser calls
+          // (API.Bible's terms limit licensed text to our own apps), and a
+          // key pasted into the page would be exposed.
+          hideTestRequestButton: true,
         },
       },
     ],
